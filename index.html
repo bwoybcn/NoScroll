@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NoScroll — Motion-Safe PDF Reader</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Progress bar -->
+      <div id="progress-bar"><div id="progress-fill"></div></div>
+
+      <!-- Toolbar -->
+      <header id="toolbar">
+        <div class="toolbar-left">
+          <h1>NoScroll</h1>
+          <label id="file-label" class="toolbar-btn" tabindex="0">
+            Open PDF
+            <input type="file" id="file-input" accept=".pdf" />
+          </label>
+        </div>
+        <div class="toolbar-center">
+          <span id="page-indicator"></span>
+        </div>
+        <div class="toolbar-right">
+          <button id="mode-toggle" class="toolbar-btn" title="Toggle pagination mode">Page Mode</button>
+          <button id="theme-toggle" class="toolbar-btn" title="Switch theme">Theme</button>
+          <button id="settings-toggle" class="toolbar-btn" title="Settings">Settings</button>
+        </div>
+      </header>
+
+      <!-- Settings panel -->
+      <aside id="settings-panel" class="hidden">
+        <h2>Jump Settings</h2>
+        <div class="setting-row">
+          <label for="jump-small">Small jump</label>
+          <input type="range" id="jump-small" min="10" max="50" step="5" />
+          <span id="jump-small-val"></span>
+        </div>
+        <div class="setting-row">
+          <label for="jump-medium">Medium jump</label>
+          <input type="range" id="jump-medium" min="25" max="75" step="5" />
+          <span id="jump-medium-val"></span>
+        </div>
+        <div class="setting-row">
+          <label for="jump-large">Large jump</label>
+          <input type="range" id="jump-large" min="50" max="100" step="5" />
+          <span id="jump-large-val"></span>
+        </div>
+        <div class="setting-row">
+          <label for="overlap-lines">Overlap lines (large jump)</label>
+          <input type="range" id="overlap-lines" min="0" max="8" step="1" />
+          <span id="overlap-lines-val"></span>
+        </div>
+      </aside>
+
+      <!-- Drop zone / welcome -->
+      <div id="drop-zone">
+        <div class="drop-content">
+          <p class="drop-icon">&#128196;</p>
+          <p>Drop a PDF here or click <strong>Open PDF</strong></p>
+          <p class="drop-hint">A motion-safe reader with no smooth scrolling</p>
+        </div>
+      </div>
+
+      <!-- PDF viewer (scroll mode) -->
+      <main id="viewer" class="hidden"></main>
+
+      <!-- PDF viewer (pagination mode) -->
+      <main id="page-viewer" class="hidden">
+        <canvas id="page-canvas"></canvas>
+      </main>
+
+      <!-- Navigation buttons -->
+      <nav id="jump-nav" class="hidden">
+        <div class="nav-col nav-up">
+          <button class="jump-btn" data-dir="up" data-size="large" title="Jump up full page (Shift+3)">&#9650; Full</button>
+          <button class="jump-btn" data-dir="up" data-size="medium" title="Jump up half page (Shift+2)">&#9650; Half</button>
+          <button class="jump-btn" data-dir="up" data-size="small" title="Jump up quarter page (Shift+1)">&#9650; Quarter</button>
+        </div>
+        <div class="nav-col nav-down">
+          <button class="jump-btn" data-dir="down" data-size="small" title="Jump down quarter page (1)">&#9660; Quarter</button>
+          <button class="jump-btn" data-dir="down" data-size="medium" title="Jump down half page (2)">&#9660; Half</button>
+          <button class="jump-btn" data-dir="down" data-size="large" title="Jump down full page (3)">&#9660; Full</button>
+        </div>
+      </nav>
+
+      <!-- Pagination buttons -->
+      <nav id="page-nav" class="hidden">
+        <button id="prev-page" class="jump-btn" title="Previous page (Left arrow)">&#9664; Prev</button>
+        <button id="next-page" class="jump-btn" title="Next page (Right arrow)">Next &#9654;</button>
+      </nav>
+
+      <!-- Keyboard hints -->
+      <div id="keyboard-hints" class="hidden">
+        <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> jump down</span>
+        <span><kbd>Shift</kbd>+<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> jump up</span>
+        <span><kbd>Space</kbd> full page</span>
+        <span><kbd>Home</kbd>/<kbd>End</kbd> start/end</span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

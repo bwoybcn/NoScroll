@@ -1,0 +1,59 @@
+/* Theme variables using CSS custom properties */
+
+:root,
+[data-theme="light"] {
+  --bg-primary: #f5f5f0;
+  --bg-secondary: #ffffff;
+  --bg-toolbar: #e8e8e3;
+  --bg-button: #d4d4cf;
+  --bg-button-hover: #c0c0bb;
+  --bg-drop: #ededea;
+  --bg-settings: #f0f0eb;
+  --text-primary: #1a1a1a;
+  --text-secondary: #555555;
+  --text-hint: #888888;
+  --border: #cccccc;
+  --accent: #4a6fa5;
+  --accent-hover: #3d5d8a;
+  --progress-bg: #d4d4cf;
+  --progress-fill: #4a6fa5;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #2a2a2a;
+  --bg-toolbar: #2d2d2d;
+  --bg-button: #404040;
+  --bg-button-hover: #505050;
+  --bg-drop: #252525;
+  --bg-settings: #2d2d2d;
+  --text-primary: #e0e0e0;
+  --text-secondary: #aaaaaa;
+  --text-hint: #777777;
+  --border: #444444;
+  --accent: #6b9bd2;
+  --accent-hover: #82aede;
+  --progress-bg: #404040;
+  --progress-fill: #6b9bd2;
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="sepia"] {
+  --bg-primary: #f4ecd8;
+  --bg-secondary: #faf6ee;
+  --bg-toolbar: #e8dfc8;
+  --bg-button: #d5c9ab;
+  --bg-button-hover: #c7b998;
+  --bg-drop: #efe7d3;
+  --bg-settings: #ede5d0;
+  --text-primary: #3e2c1c;
+  --text-secondary: #6b5340;
+  --text-hint: #8a7560;
+  --border: #c7b998;
+  --accent: #8b5e3c;
+  --accent-hover: #a06d45;
+  --progress-bg: #d5c9ab;
+  --progress-fill: #8b5e3c;
+  --shadow: rgba(62, 44, 28, 0.1);
+}
